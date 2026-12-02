@@ -24,8 +24,8 @@ public class Player : MonoBehaviour
 
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        TakeDamage(20);
-        Destroy(collision.gameObject);
+        //TakeDamage(20);
+        //Destroy(collision.gameObject);
     }
 
     // Update is called once per frame

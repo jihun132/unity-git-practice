@@ -5,11 +5,20 @@ public class PlayerController : MonoBehaviour
     public float speed = 10f;
     public GameObject BulletPrefab;
     public float bulletSpeed = 100f;
+    public Animator animator;
+
+    void Awake()
+    {
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        transform.position = Vector3.one;//(1, 1, 1)
+        //transform.position = new Vector3(1, 1, 1);
         //bool a = true;
         //bool b = false;
         //gameObject.SetActive(a %% b);
@@ -33,8 +42,23 @@ public class PlayerController : MonoBehaviour
         float x = Input.GetAxisRaw("Horizontal");
         float y = Input.GetAxisRaw("Vertical");
 
-        Vector3 direction = new Vector3(x, y, 0);
+        Vector3 direction = new Vector3(x, y, 0f);
         transform.position += direction.normalized * speed * Time.deltaTime;
+
+        int moveDir = 0;
+        if (x > 0.01f)
+        {
+            moveDir = 1;
+        }
+        else if (x < -0.01f)
+        {
+            moveDir = -1;
+        }
+
+        if (animator != null)
+        {
+            animator.SetInteger("MoveDir", moveDir);
+        }
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
