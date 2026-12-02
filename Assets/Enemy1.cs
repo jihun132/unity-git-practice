@@ -1,15 +1,10 @@
-using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
+﻿using UnityEngine;
 
-public class Enemy1 : Enamy
+public class Enemy1 : Enemy
 {
-    void Start()
+    public override void Move()
     {
-        Move();
-    }
-
-    void Move()
-    {
-        GetComponent<Rigidbody2D>().AddForce(Vector2.right * 50);
+        GetComponent<Rigidbody2D>().AddForce(Vector2.right * speed);
     }
 }
+
