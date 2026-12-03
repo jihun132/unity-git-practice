@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5273207687376494386}
   - component: {fileID: 7669936242567407088}
   - component: {fileID: 2025202192973970644}
+  - component: {fileID: -4126105923504443175}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -118,10 +119,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05e154af78e8b0c4bb41d92d2fd9cda5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  speed: 10
+  speed: 1
   BulletPrefab: {fileID: 5530149841116051126, guid: 23046add34787be42a436a0b0f868c07, type: 3}
   bulletSpeed: 500
-  animator: {fileID: 0}
+  animator: {fileID: -4126105923504443175}
 --- !u!58 &2025202192973970644
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -158,3 +159,25 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!95 &-4126105923504443175
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7635480141349157877}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e45e0b8d932fe0d48adfe75e3dc24680, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

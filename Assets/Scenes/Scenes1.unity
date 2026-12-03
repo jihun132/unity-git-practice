@@ -272,6 +272,7 @@ GameObject:
   - component: {fileID: 810853232}
   - component: {fileID: 810853231}
   - component: {fileID: 810853234}
+  - component: {fileID: 810853235}
   m_Layer: 8
   m_Name: Enemy B
   m_TagString: Enemy
@@ -347,8 +348,8 @@ Transform:
   m_GameObject: {fileID: 810853222}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.07305, y: 1.36875, z: 0}
-  m_LocalScale: {x: 0.4896735, y: 0.4896735, z: 0.4896735}
+  m_LocalPosition: {x: -1.0718, y: 1.3693, z: 0}
+  m_LocalScale: {x: 0.7008697, y: 0.7008697, z: 0.7008697}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -491,6 +492,28 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 810853222}
   m_Enabled: 0
+--- !u!95 &810853235
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810853222}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a3749660472838a4ca6139ca93189cef, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &831893266
 GameObject:
   m_ObjectHideFlags: 0
@@ -548,11 +571,12 @@ GameObject:
   - component: {fileID: 1128821523}
   - component: {fileID: 1128821527}
   - component: {fileID: 1128821524}
-  - component: {fileID: 1128821528}
   - component: {fileID: 1128821534}
   - component: {fileID: 1128821533}
   - component: {fileID: 1128821532}
   - component: {fileID: 1128821535}
+  - component: {fileID: 1128821536}
+  - component: {fileID: 1128821537}
   m_Layer: 8
   m_Name: Enemy A
   m_TagString: Enemy
@@ -569,8 +593,8 @@ Transform:
   m_GameObject: {fileID: 1128821522}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.03999999, y: 0.17000002, z: 0}
-  m_LocalScale: {x: 1.0646557, y: 1.0646557, z: 1.0646557}
+  m_LocalPosition: {x: -0.039963, y: 0.1699, z: 0}
+  m_LocalScale: {x: 1.2603394, y: 1.2603394, z: 1.2603394}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -661,42 +685,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &1128821528
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1128821522}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.0009600238, y: 0}
-  m_Radius: 0.24903993
 --- !u!114 &1128821532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -839,6 +827,104 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!95 &1128821536
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128821522}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: baba62ddcd28f6448b56232c45344efa, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!68 &1128821537
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128821522}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: -0.00085195777, y: -0.22946088}
+  - {x: -0.084178664, y: -0.23002018}
+  - {x: -0.08454839, y: -0.1883939}
+  - {x: -0.12613632, y: -0.18864383}
+  - {x: -0.12601016, y: -0.14689662}
+  - {x: -0.16787004, y: -0.14689083}
+  - {x: -0.16763677, y: -0.10537128}
+  - {x: -0.20910895, y: -0.10551825}
+  - {x: -0.20923194, y: 0.020111408}
+  - {x: -0.2515706, y: 0.019514576}
+  - {x: -0.25122613, y: 0.105769515}
+  - {x: -0.20968786, y: 0.10570723}
+  - {x: -0.21018475, y: 0.14764288}
+  - {x: -0.16792844, y: 0.1470035}
+  - {x: -0.16820993, y: 0.18920425}
+  - {x: -0.042773597, y: 0.18860473}
+  - {x: -0.04339668, y: 0.23056662}
+  - {x: 0.04290092, y: 0.23106524}
+  - {x: 0.04352306, y: 0.1891309}
+  - {x: 0.16879828, y: 0.18980047}
+  - {x: 0.16865267, y: 0.14773609}
+  - {x: 0.2096971, y: 0.14771828}
+  - {x: 0.209771, y: 0.10602598}
+  - {x: 0.2511878, y: 0.1058549}
+  - {x: 0.25105482, y: 0.02000384}
+  - {x: 0.20913158, y: 0.02014403}
+  - {x: 0.20946759, y: -0.10455878}
+  - {x: 0.16696088, y: -0.104554854}
+  - {x: 0.16710937, y: -0.14617372}
+  - {x: 0.12522566, y: -0.14619452}
+  - {x: 0.12537605, y: -0.18798856}
+  - {x: 0.08380097, y: -0.18797223}
+  - {x: 0.08392971, y: -0.22972016}
+  - {x: 0.0038081936, y: -0.22948176}
+  - {x: -0.0009252096, y: -0.22946768}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
 --- !u!1 &1269828997
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,6 +1032,7 @@ GameObject:
   - component: {fileID: 1710521596}
   - component: {fileID: 1710521595}
   - component: {fileID: 1710521598}
+  - component: {fileID: 1710521599}
   m_Layer: 8
   m_Name: Enemy C
   m_TagString: Enemy
@@ -1021,8 +1108,8 @@ Transform:
   m_GameObject: {fileID: 1710521586}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.84961027, y: 1.34045, z: 0}
-  m_LocalScale: {x: 0.46687183, y: 0.46687183, z: 0.46687183}
+  m_LocalPosition: {x: 0.8497, y: 1.3403, z: 0}
+  m_LocalScale: {x: 0.6187452, y: 0.6187452, z: 0.6187452}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1219,6 +1306,28 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1710521586}
   m_Enabled: 0
+--- !u!95 &1710521599
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1710521586}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7ca85cc47bc82d14d9df31a388f94a60, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1737284397
 GameObject:
   m_ObjectHideFlags: 0
