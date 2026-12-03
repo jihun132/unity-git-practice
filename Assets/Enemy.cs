@@ -67,17 +67,6 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    [SerializeField] private AudioClip hitSfx;
-    [SerializeField] private AudioClip deathSfx;
-
-    private void PlaySfx(AudioClip clip)
-    {
-        if (clip != null)
-        {
-            AudioSource.PlayClipAtPoint(clip, transform.position);
-        }
-    }
-
     public virtual void Move()
     {
 
