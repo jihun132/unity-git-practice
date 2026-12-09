@@ -2,6 +2,8 @@
 
 public class Bullet : MonoBehaviour
 {
+    [SerializeField] public int bulletDamage = 25;
+
     void Start()
     {
         Invoke("DestroySelf", 1.4f);

@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Audio;
 
 // 플레이어 속성 구현 시스템
 public class PlayerController : MonoBehaviour
@@ -6,6 +7,13 @@ public class PlayerController : MonoBehaviour
     public float speed = 10f;
     public GameObject BulletPrefab;
     public float bulletSpeed = 100f;
+    private AudioSource audioSource;
+
+    //총알 발사 사운드 속성
+
+    [Header("발사 사운드")]
+    [SerializeField] private AudioClip shootClip;
+    [Range(0f, 1f)][SerializeField] private float shootVolume = 1f;
 
     [SerializeField] private Animator animator;
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
@@ -15,6 +23,9 @@ public class PlayerController : MonoBehaviour
     {
         if (animator == null)
             animator = GetComponent<Animator>();
+
+        audioSource = GetComponent<AudioSource>();
+        audioSource.playOnAwake = false;
     }
 
     // MoveX 값에 따른 애니메이션 재생 구현
@@ -24,28 +35,21 @@ public class PlayerController : MonoBehaviour
         animator.SetFloat(MoveXHash, moveInputX);
     }
 
+    // 총알 발사 사운드 재생
+    private void PlayShootSound()
+    {
+        Debug.Log("피격 사운드 재생");
+        if (shootClip != null)
+        {
+            audioSource.PlayOneShot(shootClip, shootVolume);
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //transform.position = new Vector3(1, 1, 1);
-        //bool a = true;
-        //bool b = false;
-        //gameObject.SetActive(a %% b);
-        //Vector2 newPos = gameObject.transform.position;
-        //newPos.x = newPos.x + 5;
-        //Transform.position = newPos;
 
-        //for (int i = 0; i < scores.Length; i++)
-        //scores[i] = (i + 1) * 10;
-
-        //newPos.x = newPos.x + 5;
-        //transform.position = newPos;
-
-        //Debug.Log(newPos.x);
-        //Debug.Log(newPos.y);
     }
-
-    // Update is called once per frame
     void Update()
     {
         // 이동 조작 구현
@@ -57,6 +61,7 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            PlayShootSound();
             for(int i = 0; i < 1; i++)
             {
                 GameObject Bullet = Instantiate(BulletPrefab);
@@ -70,5 +75,7 @@ public class PlayerController : MonoBehaviour
         // 애니메이션 - 키 상호작용
         float moveX = Input.GetAxisRaw("Horizontal"); // 왼쪽 -1, 정지 0, 오른쪽 1
         UpdateAnimatorMoveX(moveX);
+
+
     }
 }

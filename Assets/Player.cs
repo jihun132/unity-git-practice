@@ -3,22 +3,30 @@
 // 플레이어 체력/자원 시스템
 public class Player : MonoBehaviour
 {
-    // 기본 체력
-    float health = 100.0f;
+    [SerializeField] private int maxHp = 100;
+
+    private int health;
+    private int damage;
 
     // 체력 = 0 사망 코드
-    void TakeDamage(int value)
+    public void TakeDamage(int value)
     {
         health -= value;
         if (health <= 0)
             {
                 Die();
             }
+        // HUD 연동
+        health -= damage;
+        HUDManager.Instance?.SetHealth(health, maxHp);
     }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        // HUD 연동
+        health = maxHp;
+        HUDManager.Instance?.SetHealth(health, maxHp);
     }
 
     // 사망 시 숨김 처리
