@@ -10,6 +10,8 @@ public class Enemy : MonoBehaviour
 
     private AudioSource audioSource;
 
+    private Animator animator;
+
     [Header("피격 사운드")]
     [SerializeField] private AudioClip hitClip;
     [Range(0f, 1f)][SerializeField] private float hitVolume = 1f;
@@ -84,6 +86,7 @@ public class Enemy : MonoBehaviour
         if (other.CompareTag("Bullet"))
         {
             TakeDamage();
+            GetComponent<Animator>().SetTrigger("Hit");
         }
     }
 
