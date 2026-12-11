@@ -7,20 +7,21 @@ TagManager:
   - Bullet
   - BorderBullet
   - Enemy
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - BackGround
+  - No
   - Water
   - UI
-  - Bullet
   - Player
   - Enemy
+  - Bullet
+  - Enemybullet
   - Item
-  - 
-  - 
-  - 
+  - BackGround
+  - Boss
   - 
   - 
   - 

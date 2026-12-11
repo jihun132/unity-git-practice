@@ -1,0 +1,7 @@
+*.controller binary
+*.anim binary
+*.prefab binary
+*.unity binary
+*.asset binary
+*.mat binary
+*.meta text eol=lf

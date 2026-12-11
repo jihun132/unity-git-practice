@@ -233,7 +233,7 @@ GameObject:
   - component: {fileID: 59689707}
   - component: {fileID: 59689706}
   - component: {fileID: 59689705}
-  m_Layer: 9
+  m_Layer: 10
   m_Name: Power 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -763,7 +763,7 @@ GameObject:
   - component: {fileID: 810853235}
   - component: {fileID: 810853236}
   - component: {fileID: 810853237}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Enemy B
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -944,7 +944,13 @@ MonoBehaviour:
   maxHp: 100
   hitClip: {fileID: 8300000, guid: 04baab3b2384efe4fb5d3e1a3c22459b, type: 3}
   hitVolume: 1
+  BulletPrefab: {fileID: 9004016391660087049, guid: 11f83ed1a16bd7f4598bf2648530f480, type: 3}
+  fireInterval: 0.4
+  bulletSpeed: 7
+  firePoint: {fileID: 0}
   speed: 2
+  Health: 0
+  loop: 0
 --- !u!95 &810853235
 Animator:
   serializedVersion: 7
@@ -1076,14 +1082,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff3d83cd4f6aff40903e53af6b93bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_movet
+  moveArea: {fileID: 1882644904}
   moveSpeed: 2.5
-  moveChangeInterval: 1.5
-  minBounds: {x: -8, y: -4}
-  maxBounds: {x: 8, y: 4}
-  EnemybulletPrefab: {fileID: 0}
-  firePoint: {fileID: 0}
-  fireInterval: 1.2
-  bulletSpeed: 8
+  arriveThreshold: 0.15
+  waitTimeAtTarget: 0.8
+  boundaryPadding: 0.25
+  boundaryCheckMargin: 0.05
 --- !u!1 &831893266
 GameObject:
   m_ObjectHideFlags: 0
@@ -1146,7 +1150,7 @@ GameObject:
   - component: {fileID: 1128821535}
   - component: {fileID: 1128821537}
   - component: {fileID: 1128821538}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Enemy A
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1269,7 +1273,13 @@ MonoBehaviour:
   maxHp: 100
   hitClip: {fileID: 8300000, guid: 04baab3b2384efe4fb5d3e1a3c22459b, type: 3}
   hitVolume: 1
+  BulletPrefab: {fileID: 9004016391660087049, guid: 11f83ed1a16bd7f4598bf2648530f480, type: 3}
+  fireInterval: 0.4
+  bulletSpeed: 7
+  firePoint: {fileID: 0}
   speed: 50
+  Health: 0
+  loop: 0
 --- !u!82 &1128821535
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1277,7 +1287,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128821522}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -1477,14 +1487,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff3d83cd4f6aff40903e53af6b93bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_movet
+  moveArea: {fileID: 1882644904}
   moveSpeed: 2.5
-  moveChangeInterval: 1.5
-  minBounds: {x: -8, y: -4}
-  maxBounds: {x: 8, y: 4}
-  EnemybulletPrefab: {fileID: 0}
-  firePoint: {fileID: 0}
-  fireInterval: 1.2
-  bulletSpeed: 8
+  arriveThreshold: 0.15
+  waitTimeAtTarget: 0.8
+  boundaryPadding: 0.25
+  boundaryCheckMargin: 0.05
 --- !u!1 &1159609516
 GameObject:
   m_ObjectHideFlags: 0
@@ -1496,7 +1504,7 @@ GameObject:
   - component: {fileID: 1159609519}
   - component: {fileID: 1159609518}
   - component: {fileID: 1159609517}
-  m_Layer: 9
+  m_Layer: 10
   m_Name: Boom 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1609,7 +1617,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1269828999}
   - component: {fileID: 1269828998}
-  m_Layer: 3
+  m_Layer: 11
   m_Name: Bottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1701,7 +1709,7 @@ GameObject:
   - component: {fileID: 1519486950}
   - component: {fileID: 1519486949}
   - component: {fileID: 1519486948}
-  m_Layer: 9
+  m_Layer: 10
   m_Name: Coin 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1866,7 +1874,7 @@ GameObject:
   - component: {fileID: 1710521599}
   - component: {fileID: 1710521600}
   - component: {fileID: 1710521601}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: Enemy C
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -2101,7 +2109,13 @@ MonoBehaviour:
   maxHp: 100
   hitClip: {fileID: 8300000, guid: 04baab3b2384efe4fb5d3e1a3c22459b, type: 3}
   hitVolume: 1
+  BulletPrefab: {fileID: 9004016391660087049, guid: 11f83ed1a16bd7f4598bf2648530f480, type: 3}
+  fireInterval: 0.4
+  bulletSpeed: 7
+  firePoint: {fileID: 0}
   speed: 2
+  Health: 0
+  loop: 0
 --- !u!95 &1710521599
 Animator:
   serializedVersion: 7
@@ -2233,14 +2247,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff3d83cd4f6aff40903e53af6b93bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_movet
+  moveArea: {fileID: 1882644904}
   moveSpeed: 2.5
-  moveChangeInterval: 1.5
-  minBounds: {x: -8, y: -4}
-  maxBounds: {x: 8, y: 4}
-  EnemybulletPrefab: {fileID: 0}
-  firePoint: {fileID: 0}
-  fireInterval: 1.2
-  bulletSpeed: 8
+  arriveThreshold: 0.15
+  waitTimeAtTarget: 0.8
+  boundaryPadding: 0.25
+  boundaryCheckMargin: 0.05
 --- !u!1 &1737284397
 GameObject:
   m_ObjectHideFlags: 0
@@ -2252,9 +2264,9 @@ GameObject:
   - component: {fileID: 1737284400}
   - component: {fileID: 1737284399}
   - component: {fileID: 1737284398}
-  m_Layer: 8
+  m_Layer: 12
   m_Name: Boss
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2369,6 +2381,84 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1882644903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1882644905}
+  - component: {fileID: 1882644904}
+  m_Layer: 0
+  m_Name: Enemy_Boundry
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!61 &1882644904
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882644903}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.3008058, y: 2.313892}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 5.9980054, y: 6.368228}
+  m_EdgeRadius: 0
+--- !u!4 &1882644905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882644903}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.30758, y: -0.34034, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2013910160
 GameObject:
   m_ObjectHideFlags: 0
@@ -2457,7 +2547,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2021152066}
-  m_Layer: 3
+  m_Layer: 11
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2492,7 +2582,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2032712907}
   - component: {fileID: 2032712906}
-  m_Layer: 3
+  m_Layer: 11
   m_Name: Middle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2583,7 +2673,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2035293947}
   - component: {fileID: 2035293946}
-  m_Layer: 3
+  m_Layer: 11
   m_Name: Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2681,3 +2771,4 @@ SceneRoots:
   - {fileID: 1519486950}
   - {fileID: 59689707}
   - {fileID: 1159609519}
+  - {fileID: 1882644905}

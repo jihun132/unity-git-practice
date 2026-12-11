@@ -1,89 +1,91 @@
-using UnityEngine;
+﻿using UnityEngine;
 
-public class Enemy_movet : MonoBehaviour
+public class Enemy_move : MonoBehaviour
 {
-    [Header("Movement")]
-    [SerializeField] private float moveSpeed = 2.5f;
-    [SerializeField] private float moveChangeInterval = 1.5f;
-    [SerializeField] private Vector2 minBounds = new Vector2(-8f, -4f);
-    [SerializeField] private Vector2 maxBounds = new Vector2(8f, 4f);
+    [Header("이동 범위 콜라이더")]
+    public BoxCollider2D moveArea;
 
-    [Header("Shooting")]
-    [SerializeField] private GameObject EnemybulletPrefab;
-    [SerializeField] private Transform firePoint;
-    [SerializeField] private float fireInterval = 1.2f;
-    [SerializeField] private float bulletSpeed = 8f;
+    [Header("이동 설정")]
+    public float moveSpeed = 3f;
+    public float arriveThreshold = 0.15f;
+    public float waitTimeAtTarget = 0.5f;
+    public float boundaryPadding = 0.25f;
+    public float boundaryCheckMargin = 0.05f;
 
-    private Vector2 moveDirection;
-    private float moveTimer;
-    private float fireTimer;
+    private Vector3 _targetPos;
+    private float _waitTimer;
+    private bool _hasTarget;
 
     private void Start()
     {
-        PickRandomDirection();
+        if (moveArea == null)
+        {
+            Debug.LogError("moveArea(BoxCollider2D)가 할당되지 않았습니다.");
+            enabled = false;
+            return;
+        }
+        PickNewTarget();
     }
 
     private void Update()
     {
-        HandleMovement();
-        HandleShooting();
-    }
-
-    private void HandleMovement()
-    {
-        moveTimer -= Time.deltaTime;
-        if (moveTimer <= 0f)
+        if (!_hasTarget)
         {
-            PickRandomDirection();
-            moveTimer = moveChangeInterval;
+            _waitTimer += Time.deltaTime;
+            if (_waitTimer >= waitTimeAtTarget)
+            {
+                _waitTimer = 0f;
+                PickNewTarget();
+            }
+            return;
         }
 
-        Vector3 nextPos = transform.position + (Vector3)(moveDirection * moveSpeed * Time.deltaTime);
+        Vector3 nextPos = Vector3.MoveTowards(transform.position, _targetPos, moveSpeed * Time.deltaTime);
+        transform.position = ClampToBounds(nextPos);
 
-        // 맵 경계에 닿으면 반대 방향으로 전환
-        if (nextPos.x < minBounds.x || nextPos.x > maxBounds.x)
+        if (Vector2.Distance(transform.position, _targetPos) <= arriveThreshold || IsTouchingBoundary(transform.position))
         {
-            moveDirection.x *= -1f;
-            nextPos.x = Mathf.Clamp(nextPos.x, minBounds.x, maxBounds.x);
-        }
-
-        if (nextPos.y < minBounds.y || nextPos.y > maxBounds.y)
-        {
-            moveDirection.y *= -1f;
-            nextPos.y = Mathf.Clamp(nextPos.y, minBounds.y, maxBounds.y);
-        }
-
-        transform.position = nextPos;
-    }
-
-    private void PickRandomDirection()
-    {
-        Vector2 dir = Random.insideUnitCircle;
-        moveDirection = dir.sqrMagnitude > 0.001f ? dir.normalized : Vector2.left;
-    }
-
-    private void HandleShooting()
-    {
-        if (EnemybulletPrefab == null) return;
-
-        fireTimer -= Time.deltaTime;
-        if (fireTimer <= 0f)
-        {
-            Shoot();
-            fireTimer = fireInterval;
+            _waitTimer = 0f;
+            PickNewTarget();
         }
     }
 
-    private void Shoot()
+    private void PickNewTarget()
     {
-        Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position;
-        GameObject bullet = Instantiate(EnemybulletPrefab, spawnPos, Quaternion.identity);
+        Bounds b = moveArea.bounds;
+        float padX = Mathf.Min(boundaryPadding, b.extents.x * 0.8f);
+        float padY = Mathf.Min(boundaryPadding, b.extents.y * 0.8f);
 
-        // 총알에 Rigidbody2D가 있다면 현재 이동 방향 또는 아래/플레이어 방향으로 발사
-        if (bullet.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb))
+        Vector3 candidate = _targetPos;
+        for (int i = 0; i < 8; i++)
         {
-            Vector2 shootDir = moveDirection.sqrMagnitude > 0.001f ? moveDirection : Vector2.down;
-            rb.linearVelocity = shootDir * bulletSpeed;
+            float x = Random.Range(b.min.x + padX, b.max.x - padX);
+            float y = Random.Range(b.min.y + padY, b.max.y - padY);
+            candidate = new Vector3(x, y, transform.position.z);
+
+            if (Vector2.Distance(transform.position, candidate) > arriveThreshold * 2f)
+                break;
         }
+
+        _targetPos = candidate;
+        _hasTarget = true;
+    }
+
+    private bool IsTouchingBoundary(Vector3 pos)
+    {
+        Bounds b = moveArea.bounds;
+        bool hitX = pos.x <= b.min.x + boundaryCheckMargin || pos.x >= b.max.x - boundaryCheckMargin;
+        bool hitY = pos.y <= b.min.y + boundaryCheckMargin || pos.y >= b.max.y - boundaryCheckMargin;
+        return hitX || hitY;
+    }
+
+    private Vector3 ClampToBounds(Vector3 pos)
+    {
+        Bounds b = moveArea.bounds;
+        return new Vector3(
+            Mathf.Clamp(pos.x, b.min.x, b.max.x),
+            Mathf.Clamp(pos.y, b.min.y, b.max.y),
+            pos.z
+        );
     }
 }

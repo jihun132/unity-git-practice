@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements.Experimental;
 
 // Enemy 체력, 속성 구현 스크립트
 
@@ -16,22 +17,27 @@ public class Enemy : MonoBehaviour
     [SerializeField] private AudioClip hitClip;
     [Range(0f, 1f)][SerializeField] private float hitVolume = 1f;
 
-    float health;
+    [Header("공격 설정")]
+    [SerializeField] public GameObject BulletPrefab; // 프리펩 적용
+    [SerializeField] public float fireInterval = 0.4f;    // 발사 간격(초)
+    [SerializeField] private float bulletSpeed = 8f; // 발사 속도
+
+    [SerializeField] private Transform firePoint;          // 총알 생성 위치(숫자 비워두면 Enemy 위치 사용)
+
     // 속도
     public float speed;
     // 체력 보충 코드
-    public float Health
-    {
-        get { return health; }
-    }
-    private bool isDead = false;
+    public float Health;
 
-    
+    private bool Dead = false;
+
+    public float loop;
+
     // 사망 시 폭발 애니메이션 후 숨김 처리, HUD 상태 연동
     public void Die()
     {
-        if (isDead) return;
-        isDead = true;
+        if (Dead) return;
+        Dead = true;
 
         HUDManager.Instance?.AddKill(1);
 
@@ -41,8 +47,8 @@ public class Enemy : MonoBehaviour
         Destroy(gameObject, 0.6f);
     }
 
-    // 피격 시 사운드 재생
-    private void PlayHitSound()
+    // 사망 시 사운드 재생
+    private void PlayDeathSound()
     {
         if (hitClip == null) return;
         Debug.Log("피격 사운드 재생");
@@ -50,14 +56,14 @@ public class Enemy : MonoBehaviour
         audioSource.PlayOneShot(hitClip, hitVolume);
     }
 
-    // 체력 = 0 사망 코드
+    // 데미지 수용 / 체력 = 0 사망 호출
     public void TakeDamage()
     {
-        health -= 25;
-        if (health <= 0)
+        Health -= 25;
+        if (Health <= 0)
         {
             Die();
-            PlayHitSound();
+            PlayDeathSound();
         }
     }
     
@@ -74,7 +80,7 @@ public class Enemy : MonoBehaviour
 
     private void Awake()
     {
-        health = maxHp;
+        Health = maxHp;
         audioSource = GetComponent<AudioSource>();
         audioSource.playOnAwake = false;
 
@@ -87,6 +93,45 @@ public class Enemy : MonoBehaviour
         {
             TakeDamage();
             GetComponent<Animator>().SetTrigger("Hit");
+        }
+    }
+
+    // 공격 코드
+    public void Update()
+    {
+        HandleEnemyAttack();
+    }
+
+    private float fireTimer;
+
+    private void HandleEnemyAttack()
+    {
+        if (BulletPrefab == null) return;
+
+        fireTimer += Time.deltaTime;
+        if (fireTimer >= fireInterval)
+        {
+            fireTimer = 0f;
+            FireEnemyBullet();
+        }
+    }
+
+    private void FireEnemyBullet()
+    {
+        Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position;
+        Quaternion spawnRot = firePoint != null ? firePoint.rotation : transform.rotation;
+
+        GameObject bullet = Instantiate(BulletPrefab, spawnPos, spawnRot);
+
+        // 총알에 Rigidbody2D가 있는 경우(2D 기준): 아래 방향(-transform.up) 또는 발사 포인트 정면으로 발사
+        if (bullet.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb2d))
+        {
+            rb2d.linearVelocity = -transform.up * bulletSpeed; // 필요시 spawnRot * Vector2.up 또는 Vector2.down으로 변경
+        }
+        // 3D 기준 Rigidbody가 있는 경우
+        else if (bullet.TryGetComponent<Rigidbody>(out Rigidbody rb3d))
+        {
+            rb3d.linearVelocity = spawnRot * Vector3.forward * bulletSpeed;
         }
     }
 

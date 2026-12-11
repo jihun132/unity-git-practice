@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8396765060343879119}
   - component: {fileID: 3945879258964510457}
   - component: {fileID: 2268058541667074981}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: Bullet
   m_TagString: Bullet
   m_Icon: {fileID: 0}
@@ -171,7 +171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4d3f4756fa50724e82895e63caf53e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  bulletDamage: 25
 --- !u!95 &2268058541667074981
 Animator:
   serializedVersion: 7

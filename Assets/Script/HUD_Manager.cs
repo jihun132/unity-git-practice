@@ -1,5 +1,6 @@
 ﻿using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class HUDManager : MonoBehaviour
 {
@@ -29,6 +30,7 @@ public class HUDManager : MonoBehaviour
     // 체력 세팅 후 전송
     public void SetHealth(int current, int max)
     {
+        // Mathf.Max는 (N, N) 둘중 더 큰 값을 고르는 명령어입니다.
         currentHp = Mathf.Max(0, current);
         maxHp = Mathf.Max(1, max);
         UpdateHpUi();
