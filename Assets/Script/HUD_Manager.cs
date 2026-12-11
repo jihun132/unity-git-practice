@@ -11,12 +11,16 @@ public class HUDManager : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private TMP_Text killText;
+    [SerializeField] private TMP_Text ScoreText;
+    [SerializeField] private TMP_Text SpecialText;
 
 
     // HP 킬 변수 초기화
     private int currentHp;
     private int maxHp;
     private int killCount;
+    private int Score;
+    private int Special;
 
     private void Awake()
     {
@@ -26,8 +30,23 @@ public class HUDManager : MonoBehaviour
             return;
         }
         Instance = this;
+        UpdateScoreUi();
+        UpdateSpecialUi();
     }
-    
+
+    // 누적 스코어 집계
+    public void SetScore(int amount = 0)
+    {
+        Score += amount;
+        UpdateScoreUi();
+    }
+
+    public void SetSpecial(int amount = 0)
+    {
+        Special += amount;
+        UpdateSpecialUi();
+    }
+
     // 체력 세팅 후 전송
     public void SetHealth(int current, int max)
     {
@@ -44,6 +63,20 @@ public class HUDManager : MonoBehaviour
         UpdateKillUi();
     }
 
+    // 스코어 업데이트
+    private void UpdateScoreUi()
+    {
+        if (ScoreText != null)
+            ScoreText.text = $"Score : {Score}";
+    }
+
+    // 궁극기 업데이트
+    private void UpdateSpecialUi()
+    {
+        if (SpecialText != null)
+            SpecialText.text = $"{Special}";
+    }
+
     // HP 상태 업데이트
     private void UpdateHpUi()
     {
@@ -55,6 +88,6 @@ public class HUDManager : MonoBehaviour
     private void UpdateKillUi()
     {
         if (killText != null)
-            killText.text = $"죽인 횟수 : {killCount}";
+            killText.text = $"{killCount}";
     }
 }

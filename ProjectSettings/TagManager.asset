@@ -11,6 +11,7 @@ TagManager:
   - Item_Coin
   - Item_Power
   - Item_Boom
+  - RocketBullet
   layers:
   - Default
   - TransparentFX

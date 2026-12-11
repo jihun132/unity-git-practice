@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements.Experimental;
 
@@ -41,6 +42,7 @@ public class Enemy : MonoBehaviour
         Dead = true;
 
         HUDManager.Instance?.AddKill(1);
+        HUDManager.Instance?.SetScore(50);
 
         Debug.Log("적이 사망하였습니다.");
 
@@ -60,6 +62,7 @@ public class Enemy : MonoBehaviour
     public void TakeDamage()
     {
         Health -= 25;
+        GetComponent<Animator>().SetTrigger("Hit");
         if (Health <= 0)
         {
             Die();
@@ -68,15 +71,20 @@ public class Enemy : MonoBehaviour
     }
     
 
-    // Bullet 충돌 시 이벤트
-    public void OnCollisionEnter2D(Collision2D coll)
+    // Bullet 충돌 이벤트
+    public void OnTriggerEnter2D(UnityEngine.Collider2D collision)
     {
-        if (coll.gameObject.CompareTag("Bullet"))
+        if (collision.gameObject.CompareTag("Bullet"))
         {
             TakeDamage();
-            Debug.Log("적이 총알에 맞았습니다. 사망 사운드 재생");
+            Debug.Log("적이 총알에 맞았습니다.");
             audioSource.PlayOneShot(HitClip, hitVolume);
-            coll.gameObject.SetActive(false);
+        }
+
+        if (collision.gameObject.CompareTag("RocketBullet"))
+        {
+            Die();
+            Debug.Log("적이 궁극기에 맞았습니다. 사망");
         }
     }
 
@@ -89,14 +97,6 @@ public class Enemy : MonoBehaviour
     }
 
     //Bullet 충돌 시 빤짝 애니메이션 구현 코드
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Bullet"))
-        {
-            TakeDamage();
-            GetComponent<Animator>().SetTrigger("Hit");
-        }
-    }
 
     // 공격 코드
     public void Update()

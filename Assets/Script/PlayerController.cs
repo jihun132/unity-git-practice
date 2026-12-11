@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private int maxHp = 100;
     public float speed = 10f;
     public GameObject BulletPrefab;
+    public GameObject RocketBulletPrefab;
     public float bulletSpeed = 100f;
 
     [Header("사운드 설정")]
@@ -20,6 +21,8 @@ public class PlayerController : MonoBehaviour
     public int Health;
 
     public int value;
+
+    public int Special;
 
     private bool Dead = false;
 
@@ -84,6 +87,12 @@ public class PlayerController : MonoBehaviour
             Health += 20;
             HUDManager.Instance?.SetHealth(Health, maxHp);
         }
+        if (other.CompareTag("Item_Boom"))
+        {
+            Debug.Log("궁극기 획득, E키를 눌러 로켓을 발사하세요");
+            Special += 1;
+            HUDManager.Instance?.SetSpecial(Special);
+        }
     }
 
     // 데미지 수용/체력 = 0 사망 호출
@@ -104,6 +113,7 @@ public class PlayerController : MonoBehaviour
         if (Dead) return;
         Dead = true;
 
+        GetComponent<CircleCollider2D>().enabled = false;
         Debug.Log("플레이어가 사망하였습니다!!");
 
         PlayDeathSound();
@@ -144,6 +154,20 @@ public class PlayerController : MonoBehaviour
         float moveX = Input.GetAxisRaw("Horizontal"); // 왼쪽 -1, 정지 0, 오른쪽 1
         UpdateAnimatorMoveX(moveX);
 
-
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            if (Special <= 0)
+                return;
+            Special -= 1;
+            for (int i = 0; i < 1; i++)
+            {
+                GameObject RocketBullet = Instantiate(RocketBulletPrefab);
+                Vector3 rocketbulletPos = transform.position;
+                rocketbulletPos.y += 0.3f * i;
+                RocketBullet.transform.position = rocketbulletPos;
+                RocketBullet.GetComponent<Rigidbody2D>().AddForce(Vector2.up * bulletSpeed);
+            }
+            HUDManager.Instance?.SetSpecial(Special -= 1);
+        }
     }
 }
