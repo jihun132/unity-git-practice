@@ -112,12 +112,11 @@ MonoBehaviour:
   speed: 10
   BulletPrefab: {fileID: 5530149841116051126, guid: 23046add34787be42a436a0b0f868c07, type: 3}
   bulletSpeed: 500
-  hitClip: {fileID: 8300000, guid: 04baab3b2384efe4fb5d3e1a3c22459b, type: 3}
-  hitVolume: 1
+  Hit: {fileID: 8300000, guid: 47c7e865ba3ab534aa65eea2edb81d6f, type: 3}
+  DeathBoom: {fileID: 8300000, guid: fbea250ebb176be428f39eaac1ba8b18, type: 3}
+  Volume: 0.677
   Health: 0
   value: 0
-  shootClip: {fileID: 8300000, guid: 05a52279bc24ca54180b3282e212ede6, type: 3}
-  shootVolume: 1
   animator: {fileID: -4126105923504443175}
 --- !u!58 &2025202192973970644
 CircleCollider2D:

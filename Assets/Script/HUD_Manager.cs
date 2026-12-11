@@ -12,6 +12,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private TMP_Text killText;
 
+
     // HP 킬 변수 초기화
     private int currentHp;
     private int maxHp;

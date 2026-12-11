@@ -8,6 +8,9 @@ TagManager:
   - BorderBullet
   - Enemy
   - EnemyBullet
+  - Item_Coin
+  - Item_Power
+  - Item_Boom
   layers:
   - Default
   - TransparentFX

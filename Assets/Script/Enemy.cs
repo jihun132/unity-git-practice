@@ -14,7 +14,8 @@ public class Enemy : MonoBehaviour
     private Animator animator;
 
     [Header("피격 사운드")]
-    [SerializeField] private AudioClip hitClip;
+    [SerializeField] private AudioClip HitClip;
+    [SerializeField] private AudioClip DeathClip;
     [Range(0f, 1f)][SerializeField] private float hitVolume = 1f;
 
     [Header("공격 설정")]
@@ -50,10 +51,9 @@ public class Enemy : MonoBehaviour
     // 사망 시 사운드 재생
     private void PlayDeathSound()
     {
-        if (hitClip == null) return;
-        Debug.Log("피격 사운드 재생");
-        // 적이 즉시 파괴되지 않는 구조라면 위 줄 대신 아래 줄 사용 가능
-        audioSource.PlayOneShot(hitClip, hitVolume);
+        if (DeathClip == null) return;
+        Debug.Log("사망 사운드 재생");
+        audioSource.PlayOneShot(DeathClip, hitVolume);
     }
 
     // 데미지 수용 / 체력 = 0 사망 호출
@@ -74,6 +74,8 @@ public class Enemy : MonoBehaviour
         if (coll.gameObject.CompareTag("Bullet"))
         {
             TakeDamage();
+            Debug.Log("적이 총알에 맞았습니다. 사망 사운드 재생");
+            audioSource.PlayOneShot(HitClip, hitVolume);
             coll.gameObject.SetActive(false);
         }
     }
@@ -86,7 +88,7 @@ public class Enemy : MonoBehaviour
 
     }
 
-    //Bullet 충돌 시 사망 애니메이션 구현 코드
+    //Bullet 충돌 시 빤짝 애니메이션 구현 코드
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Bullet"))

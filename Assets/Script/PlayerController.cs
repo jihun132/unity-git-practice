@@ -11,9 +11,10 @@ public class PlayerController : MonoBehaviour
     public GameObject BulletPrefab;
     public float bulletSpeed = 100f;
 
-    [Header("피격 사운드")]
-    [SerializeField] private AudioClip hitClip;
-    [Range(0f, 1f)][SerializeField] private float hitVolume = 1f;
+    [Header("사운드 설정")]
+    [SerializeField] private AudioClip Hit;
+    [SerializeField] private AudioClip DeathBoom;
+    [Range(0f, 1f)][SerializeField] private float Volume = 1f;
     private AudioSource audioSource;
 
     public int Health;
@@ -22,22 +23,25 @@ public class PlayerController : MonoBehaviour
 
     private bool Dead = false;
 
-    //총알 발사 사운드 속성
-
-    [Header("발사 사운드")]
-    [SerializeField] private AudioClip shootClip;
-    [Range(0f, 1f)][SerializeField] private float shootVolume = 1f;
-
     [SerializeField] private Animator animator;
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
 
-    // 총알 맞으면 사망 사운드 재생
-    private void PlayDeathSound()
+    // 총알 맞으면 사운드 재생
+    private void PlayHitSound()
     {
-        if (hitClip == null) return;
+        if (Hit == null) return;
         Debug.Log("플레이어 피격 사운드 재생");
         // 적이 즉시 파괴되지 않는 구조라면 위 줄 대신 아래 줄 사용 가능
-        audioSource.PlayOneShot(hitClip, hitVolume);
+        audioSource.PlayOneShot(Hit, Volume);
+    }
+
+    //죽으면 재생
+    private void PlayDeathSound()
+    {
+        if (DeathBoom == null) return;
+        Debug.Log("플레이어 사망 사운드 재생");
+        // 적이 즉시 파괴되지 않는 구조라면 위 줄 대신 아래 줄 사용 가능
+        audioSource.PlayOneShot(DeathBoom, Volume);
     }
 
     // 애니메이터 컴포넌트 불러오기
@@ -46,11 +50,11 @@ public class PlayerController : MonoBehaviour
         if (animator == null)
         {
             animator = GetComponent<Animator>();
-        }
-            
+        }    
         audioSource = GetComponent<AudioSource>();
         audioSource.playOnAwake = false;
         HUDManager.Instance?.SetHealth(Health, maxHp);
+        HUDManager.Instance?.AddKill(0);
 
         Health = maxHp;
     }
@@ -62,17 +66,7 @@ public class PlayerController : MonoBehaviour
         animator.SetFloat(MoveXHash, moveInputX);
     }
 
-    // 총알 발사 사운드 재생
-    private void PlayShootSound()
-    {
-        Debug.Log("피격 사운드 재생");
-        if (shootClip != null)
-        {
-            audioSource.PlayOneShot(shootClip, shootVolume);
-        }
-    }
-
-    //EnemyBullet 충돌 시 사망 애니메이션 구현 코드
+    //EnemyBullet 충돌 시 피격 애니메이션 구현 코드
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("EnemyBullet"))
@@ -80,8 +74,15 @@ public class PlayerController : MonoBehaviour
             other.gameObject.SetActive(false);
             value = 10;
             TakeDamage();
+            PlayHitSound();
             GetComponent<Animator>().SetTrigger("Hit");
             Debug.Log("플레이어가 총알에 맞았습니다!");
+        }
+        if (other.CompareTag("Item_Power"))
+        {
+            Debug.Log("맛있다");
+            Health += 20;
+            HUDManager.Instance?.SetHealth(Health, maxHp);
         }
     }
 
@@ -105,8 +106,9 @@ public class PlayerController : MonoBehaviour
 
         Debug.Log("플레이어가 사망하였습니다!!");
 
+        PlayDeathSound();
         GetComponent<Animator>().SetTrigger("DeathBoom");
-        Destroy(gameObject, 0.6f);
+        Destroy(gameObject, 1f);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -128,7 +130,6 @@ public class PlayerController : MonoBehaviour
         //공격 코드
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            PlayShootSound();
             for(int i = 0; i < 1; i++)
             {
                 GameObject Bullet = Instantiate(BulletPrefab);
