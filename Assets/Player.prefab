@@ -113,6 +113,7 @@ MonoBehaviour:
   BulletPrefab: {fileID: 5530149841116051126, guid: 23046add34787be42a436a0b0f868c07, type: 3}
   RocketBulletPrefab: {fileID: 7384209105073653429, guid: 3dd4d6a193c269643a17392969bbe9a7, type: 3}
   bulletSpeed: 500
+  targetObject: {fileID: 0}
   Hit: {fileID: 8300000, guid: 47c7e865ba3ab534aa65eea2edb81d6f, type: 3}
   DeathBoom: {fileID: 8300000, guid: fbea250ebb176be428f39eaac1ba8b18, type: 3}
   Volume: 0.677

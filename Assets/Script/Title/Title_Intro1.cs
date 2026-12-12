@@ -7,6 +7,11 @@ public class Title_Intro1 : MonoBehaviour
 
     public float maxScaleX = 8.55f;
 
+    public void Awake()
+    {
+        Time.timeScale = 1f;
+    }
+
     void Update()
     {
         Vector3 scale = transform.localScale;

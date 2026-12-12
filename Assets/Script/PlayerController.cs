@@ -112,9 +112,17 @@ public class PlayerController : MonoBehaviour
     {
         if (Dead) return;
         Dead = true;
-
         GetComponent<CircleCollider2D>().enabled = false;
         Debug.Log("플레이어가 사망하였습니다!!");
+
+        if (Death_Screen.Instance != null)
+        {
+            Death_Screen.Instance.Show();
+        }
+        else
+        {
+            Debug.LogWarning("Death_Screen 스크립트가 지워졌거나 손상되었습니다.");
+        }
 
         PlayDeathSound();
         GetComponent<Animator>().SetTrigger("DeathBoom");
