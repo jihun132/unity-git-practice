@@ -55,7 +55,10 @@ public class Enemy_Move : MonoBehaviour
         {
             transform.position = targetPos;
             currentState = State.Roaming;
-            PickNextTargetInBounds();
+            if (moveBounds != null)
+            {
+                PickNextTargetInBounds();
+            }
         }
     }
 
