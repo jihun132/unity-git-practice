@@ -23,13 +23,22 @@ public class Enemy : MonoBehaviour
     [SerializeField] public GameObject BulletPrefab; // 프리펩 적용
     [SerializeField] public float fireInterval = 0.4f;    // 발사 간격(초)
     [SerializeField] private float bulletSpeed = 8f; // 발사 속도
-
     [SerializeField] private Transform firePoint;          // 총알 생성 위치(숫자 비워두면 Enemy 위치 사용)
+
+    [Header("아이템 드롭 설정")]
+    [SerializeField] private GameObject boomItemPrefab;
+    [SerializeField] private GameObject powerItemPrefab;
+    [Range(0f, 100f)]
+    [SerializeField] private float dropChance = 100f; // 전체 아이템 드롭 확률 (1~100%)
+    [Range(0f, 100f)]
+    [SerializeField] private float boomRatio = 25f;  // 드롭 시 Boom이 나올 비율 (1~100%) (나머지는 Power)
 
     // 속도
     public float speed;
     // 체력 보충 코드
     public float Health;
+
+    private EnemySpawn enemySpawn;
 
     private bool Dead = false;
 
@@ -40,6 +49,15 @@ public class Enemy : MonoBehaviour
     {
         if (Dead) return;
         Dead = true;
+
+        DropItem();
+
+        PlayDeathSound();
+
+        if (enemySpawn != null)
+        {
+            enemySpawn.EnemyDie();
+        }
 
         HUDManager.Instance?.AddKill(1);
         HUDManager.Instance?.SetScore(50);
@@ -63,10 +81,10 @@ public class Enemy : MonoBehaviour
     {
         Health -= 25;
         GetComponent<Animator>().SetTrigger("Hit");
+        audioSource.PlayOneShot(HitClip, hitVolume);
         if (Health <= 0)
         {
             Die();
-            PlayDeathSound();
         }
     }
     
@@ -78,7 +96,6 @@ public class Enemy : MonoBehaviour
         {
             TakeDamage();
             Debug.Log("적이 총알에 맞았습니다.");
-            audioSource.PlayOneShot(HitClip, hitVolume);
         }
 
         if (collision.gameObject.CompareTag("RocketBullet"))
@@ -93,7 +110,7 @@ public class Enemy : MonoBehaviour
         Health = maxHp;
         audioSource = GetComponent<AudioSource>();
         audioSource.playOnAwake = false;
-
+        enemySpawn = FindFirstObjectByType<EnemySpawn>();
     }
 
     //Bullet 충돌 시 빤짝 애니메이션 구현 코드
@@ -134,6 +151,24 @@ public class Enemy : MonoBehaviour
         else if (bullet.TryGetComponent<Rigidbody>(out Rigidbody rb3d))
         {
             rb3d.linearVelocity = spawnRot * Vector3.forward * bulletSpeed;
+        }
+    }
+
+    private void DropItem() // 사망 시 같은 자리에 아이템 투척
+    {
+        // 1. 먼저 아이템을 떨어뜨릴지 확률 판정 (예: 50%면 절반 확률로 드롭)
+        if (Random.Range(0f, 100f) > dropChance)
+            return;
+
+        // 2. Boom과 Power 중 어떤 아이템을 생성할지 결정
+        GameObject selectedItem = (Random.Range(0f, 100f) < boomRatio)
+            ? boomItemPrefab
+            : powerItemPrefab;
+
+        // 3. 적의 현재 위치에 아이템 생성
+        if (selectedItem != null)
+        {
+            Instantiate(selectedItem, transform.position, Quaternion.identity);
         }
     }
 

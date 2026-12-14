@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     public GameObject BulletPrefab;
     public GameObject RocketBulletPrefab;
     public float bulletSpeed = 100f;
+    [SerializeField] private BoxCollider2D playerBoundary;
 
     [Header("사운드 설정")]
     [SerializeField] private AudioClip Hit;
@@ -18,13 +19,13 @@ public class PlayerController : MonoBehaviour
     [Range(0f, 1f)][SerializeField] private float Volume = 1f;
     private AudioSource audioSource;
 
-    public int Health;
+    public int Health; //체력
 
     public int value;
 
-    public int Special;
+    public int Special; //궁극기 (Boom)
 
-    private bool Dead = false;
+    private bool Dead = false; // 사망 유무
 
     [SerializeField] private Animator animator;
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
@@ -47,9 +48,11 @@ public class PlayerController : MonoBehaviour
         audioSource.PlayOneShot(DeathBoom, Volume);
     }
 
-    // 애니메이터 컴포넌트 불러오기
+    // 애니메이터, 맵 경계 컴포넌트 불러오기
     private void Awake()
     {
+        playerBoundary = GameObject.Find("Player_Boundry")?.GetComponent<BoxCollider2D>();
+
         if (animator == null)
         {
             animator = GetComponent<Animator>();
@@ -162,6 +165,7 @@ public class PlayerController : MonoBehaviour
         float moveX = Input.GetAxisRaw("Horizontal"); // 왼쪽 -1, 정지 0, 오른쪽 1
         UpdateAnimatorMoveX(moveX);
 
+        // 궁극기 발사 키
         if (Input.GetKeyDown(KeyCode.E))
         {
             if (Special <= 0)
@@ -175,7 +179,17 @@ public class PlayerController : MonoBehaviour
                 RocketBullet.transform.position = rocketbulletPos;
                 RocketBullet.GetComponent<Rigidbody2D>().AddForce(Vector2.up * bulletSpeed);
             }
-            HUDManager.Instance?.SetSpecial(Special -= 1);
+            HUDManager.Instance?.SetSpecial(Special);
         }
+
+        if (playerBoundary == null) return;
+
+        Bounds b = playerBoundary.bounds;
+        Vector3 pos = transform.position;
+
+        pos.x = Mathf.Clamp(pos.x, b.min.x, b.max.x);
+        pos.y = Mathf.Clamp(pos.y, b.min.y, b.max.y);
+
+        transform.position = pos;
     }
 }

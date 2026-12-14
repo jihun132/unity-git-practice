@@ -2,6 +2,7 @@
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 [RequireComponent(typeof(BoxCollider2D))]
 public class StartButton : MonoBehaviour
 {
@@ -12,15 +13,15 @@ public class StartButton : MonoBehaviour
     [Tooltip("페이드 인에 걸리는 시간(초)")]
     public float fadeDuration = 1.0f;
 
-    private SpriteRenderer spriteRenderer;
+    private Image targetimage;
     private float timer = 0f;
 
     void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        Color c = spriteRenderer.color;
+        targetimage = GetComponent<Image>();
+        Color c = targetimage.color;
         c.a = 0f;
-        spriteRenderer.color = c;
+        targetimage.color = c;
     }
 
     void Update()
@@ -31,16 +32,9 @@ public class StartButton : MonoBehaviour
             return;
 
         float fadeProgress = Mathf.Clamp01((timer - waitTime) / Mathf.Max(0.0001f, fadeDuration));
-        Color c = spriteRenderer.color;
+        Color c = targetimage.color;
         c.a = fadeProgress;
-        spriteRenderer.color = c;
-    }
-
-    public UnityEvent onClick;
-
-    void OnMouseDown()
-    {
-        onClick?.Invoke();
+        targetimage.color = c;
     }
 
     [Tooltip("전환할 씬 이름")]

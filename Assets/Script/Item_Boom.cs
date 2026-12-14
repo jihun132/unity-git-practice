@@ -14,14 +14,15 @@ public class Item_Boom : MonoBehaviour
         audioSource.playOnAwake = false;
     }
 
-    //Player 충돌 시 체력 지급
+    //Player 충돌 시 아이템 지급
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
+            Debug.Log("궁극기를 지급하였습니다");
+            audioSource.PlayOneShot(MainSound, Volume);
             GetComponent<SpriteRenderer>().enabled = false;
             GetComponent<BoxCollider2D>().enabled = false;
-            audioSource.PlayOneShot(MainSound, Volume);
             Destroy(gameObject, 1f);
         }
     }

@@ -21,13 +21,14 @@ public class Item_Power : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GetComponent<SpriteRenderer>().enabled = false;
-            GetComponent<BoxCollider2D>().enabled = false;
             Debug.Log("플레이어의 체력을 +20 보충하였습니다");
             audioSource.PlayOneShot(MainSound, Volume);
+            GetComponent<SpriteRenderer>().enabled = false;
+            GetComponent<BoxCollider2D>().enabled = false;
             Destroy(gameObject, 1f);
         }
     }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

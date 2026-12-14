@@ -16,11 +16,11 @@ public class HUDManager : MonoBehaviour
 
 
     // HP 킬 변수 초기화
-    private int currentHp;
-    private int maxHp;
-    private int killCount;
-    private int Score;
-    private int Special;
+    private int currentHp; // 현재 HP
+    private int maxHp; // 최대 HP
+    private int killCount; // 죽인 횟수 집계
+    private int Score; // 점수 집계
+    private int Special; // 궁극기 집계
 
     private void Awake()
     {
@@ -43,7 +43,7 @@ public class HUDManager : MonoBehaviour
 
     public void SetSpecial(int amount = 0)
     {
-        Special += amount;
+        Special = amount;
         UpdateSpecialUi();
     }
 

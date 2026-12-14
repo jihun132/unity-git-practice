@@ -162,6 +162,10 @@ MonoBehaviour:
   fireInterval: 0.4
   bulletSpeed: 7
   firePoint: {fileID: 0}
+  boomItemPrefab: {fileID: 3450399207895063668, guid: 6dad2481754056945a7ab581124d51bd, type: 3}
+  powerItemPrefab: {fileID: 3403654534365445225, guid: 22b5d6e197be0d14ea400829d4c7b8f5, type: 3}
+  dropChance: 100
+  boomRatio: 30
   speed: 50
   Health: 0
   loop: 0

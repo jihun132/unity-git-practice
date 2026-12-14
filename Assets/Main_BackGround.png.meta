@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: adb3ea83bb7eae24e9596797ff8a43c6
+guid: baed688e3e94f1f458a2facc9568570c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7463442541889086835
-    second: Exit_button_0
+      213: 1684319861587115841
+    second: Gemini_Generated_Image_rkdxbnrkdxbnrkdx_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Exit_button_0
+      name: Gemini_Generated_Image_rkdxbnrkdxbnrkdx_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 5
-        width: 167
-        height: 59
+        y: 0
+        width: 2688
+        height: 1512
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d8a99291d868c6890800000000000000
-      internalID: -7463442541889086835
+      spriteID: 14ff80e7df7ef5710800000000000000
+      internalID: 1684319861587115841
       vertices: []
       indices: 
       edges: []
@@ -174,7 +174,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Exit_button_0: -7463442541889086835
+      Gemini_Generated_Image_rkdxbnrkdxbnrkdx_0: 1684319861587115841
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

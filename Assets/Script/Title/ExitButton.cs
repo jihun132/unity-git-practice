@@ -1,24 +1,25 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 [RequireComponent(typeof(BoxCollider2D))]
 public class ExitButton : MonoBehaviour
 {
     [Tooltip("페이드 인 시작 전 대기 시간(초)")]
-    public float waitTime = 3.20f;
+    public float waitTime = 1.5f;
 
     [Tooltip("페이드 인에 걸리는 시간(초)")]
-    public float fadeDuration = 0.35f;
+    public float fadeDuration = 1.0f;
 
-    private SpriteRenderer spriteRenderer;
+    private Image targetimage;
     private float timer = 0f;
 
     void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        Color c = spriteRenderer.color;
+        targetimage = GetComponent<Image>();
+        Color c = targetimage.color;
         c.a = 0f;
-        spriteRenderer.color = c;
+        targetimage.color = c;
     }
 
     void Update()
@@ -29,15 +30,11 @@ public class ExitButton : MonoBehaviour
             return;
 
         float fadeProgress = Mathf.Clamp01((timer - waitTime) / Mathf.Max(0.0001f, fadeDuration));
-        Color c = spriteRenderer.color;
+        Color c = targetimage.color;
         c.a = fadeProgress;
-        spriteRenderer.color = c;
+        targetimage.color = c;
     }
-    public UnityEvent onClick;
-    void OnMouseDown()
-    {
-        onClick?.Invoke();
-    }
+
     public void QuitGame()
     {
         Application.Quit();

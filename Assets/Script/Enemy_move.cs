@@ -22,6 +22,11 @@ public class Enemy_Move : MonoBehaviour
     private Vector2 currentTargetPos;
     private float waitTimer;
 
+    public void Start()
+    {
+        moveBounds = GameObject.Find("Enemy_Boundry")?.GetComponent<BoxCollider2D>();
+    }
+
     // 스포너에서 생성 시 범위와 목표 높이를 주입할 때 사용
     public void Initialize(BoxCollider2D bounds, float targetY)
     {
