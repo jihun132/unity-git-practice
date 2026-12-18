@@ -4223,11 +4223,11 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: 46d95256f12ebc24b929a79c68776156, type: 3}
     - target: {fileID: 6381654730357841329, guid: 40c1ea5c91a36eb41b68e2f8e5f111a2, type: 3}
       propertyPath: maxSpawnDelay
-      value: 5.97
+      value: 8.65
       objectReference: {fileID: 0}
     - target: {fileID: 6381654730357841329, guid: 40c1ea5c91a36eb41b68e2f8e5f111a2, type: 3}
       propertyPath: minSpawnDelay
-      value: 3.22
+      value: 5.68
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
